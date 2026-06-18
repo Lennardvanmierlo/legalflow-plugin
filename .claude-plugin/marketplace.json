@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "legalflow",
+  "description": "Legalflow — geverifieerde juridische workflows voor je eigen Claude. Distributiekanaal voor de legalflow-plugin (skill + remote connector).",
+  "owner": {
+    "name": "Legalflow",
+    "url": "https://legalflow.ai"
+  },
+  "plugins": [
+    {
+      "name": "legalflow",
+      "source": "./plugins/legalflow",
+      "description": "De legalflow-memo Agent Skill + de Legalflow remote MCP-connector, als één installeerbaar pakket. Levert een verdedigbare Word-memo met geverifieerde voetnoten.",
+      "category": "legal",
+      "homepage": "https://legalflow.ai"
+    }
+  ]
+}
