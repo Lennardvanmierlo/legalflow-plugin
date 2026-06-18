@@ -20,7 +20,7 @@ De volledige kopieerbare versie staat in [`INSTALL.md`](INSTALL.md). Kort:
 
 ### Stap 1 — Voeg de Legalflow-marketplace toe
 ```
-/plugin marketplace add legalflow-ai/legalflow-plugin
+/plugin marketplace add Lennardvanmierlo/legalflow-plugin
 ```
 (of het door ons aangeleverde adres)
 

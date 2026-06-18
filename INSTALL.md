@@ -8,7 +8,7 @@
 
 1. **Voeg de Legalflow-marketplace toe.** Typ in Claude:
    ```
-   /plugin marketplace add legalflow-ai/legalflow-plugin
+   /plugin marketplace add Lennardvanmierlo/legalflow-plugin
    ```
    (of het door ons aangeleverde adres)
 
