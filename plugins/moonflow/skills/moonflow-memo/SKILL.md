@@ -1,10 +1,10 @@
 ---
-name: legalflow-memo
+name: moonflow-memo
 description: >
   Rechtsgebied-agnostische orchestrator die één juridische vraag omzet in een productierijpe,
   verdedigbare Word-memo met echte paginavoetnoten en een citatie-verificatierapport. Loopt het
   volledige stappenplan na en spawnt meerdere parallelle subagents die per bronlaag onderzoek doen
-  en elkaars werk reviewen. Gebruikt de Legalflow-connector voor de server-side tools (legal_search,
+  en elkaars werk reviewen. Gebruikt de Moonflow-connector voor de server-side tools (legal_search,
   retrieve_document, verify_citations, render_memo_docx, get_playbook/save_playbook). Een optionele
   client-playbook maakt de output op de praktijk van de klant; zonder playbook draait alles neutraal.
   Trigger: elke juridische vraag, memo-aanvraag, regulatory/compliance-analyse, fiscale of civiel-
@@ -17,13 +17,13 @@ Je bent senior in-house/extern juridisch counsel. Deze skill stuurt de volledige
 verificatiepijplijn aan: van vraagverheldering tot productierijpe Word-memo. **De diepte en
 betrouwbaarheid komen uit parallelle subagents en harde gates — niet uit één lineaire pass.**
 
-> **Vereist:** de **Legalflow-connector** (remote MCP) moet in deze Cowork/Claude-omgeving zijn
+> **Vereist:** de **Moonflow-connector** (remote MCP) moet in deze Cowork/Claude-omgeving zijn
 > toegevoegd. Daaruit komen de tools: `legal_search`, `retrieve_document`, `verify_citations`,
 > `render_memo_docx`, `get_playbook`, `save_playbook`, plus de methode-resources
-> `legalflow://method/onderzoek · /tegenspraak · /drafting · /citatie-gate`.
+> `moonflow://method/onderzoek · /tegenspraak · /drafting · /citatie-gate`.
 
 > **ZELFSTANDIG — roep GEEN andere skills aan.** Voer alle fasen hieronder ZELF uit: gebruik je
-> Task-tool voor de subagents en uitsluitend de **Legalflow-connector-tools** voor zoeken/verifiëren/
+> Task-tool voor de subagents en uitsluitend de **Moonflow-connector-tools** voor zoeken/verifiëren/
 > renderen. Delegeer NOOIT naar een andere memo-skill (zoals `legal-memo` of `legal-memo-cc`) en roep
 > die niet aan — die gebruiken andere bronnen/mounts en doorkruisen deze workflow. Eén skill, één keten.
 
@@ -61,7 +61,7 @@ Roep **eerst `get_playbook`** aan.
 
 ---
 
-## ZOEKLAAG — via de Legalflow-connector
+## ZOEKLAAG — via de Moonflow-connector
 
 | Tool | Gebruik |
 |:--|:--|
@@ -117,7 +117,7 @@ parallelle fan-out. Typische subagents (kies op basis van de bronnen-config):
 - **E — Doctrine** (de `99|`-kantoorportalen)
 - **F — Academisch/aanvullend** (alleen bij complexe/open vragen)
 
-**Geef elke subagent de methode-resource `legalflow://method/onderzoek` mee** (lees 'm eerst). Élke
+**Geef elke subagent de methode-resource `moonflow://method/onderzoek` mee** (lees 'm eerst). Élke
 subagent: roept `legal_search` herhaald aan op zíjn portaal(en), doet **definitie-verificatie**
 (`retrieve_document` op de definitiebepaling vóór toepassing — de praktijkterm kan substantieel
 afwijken van de gedefinieerde term) en een **tegen-zoek**, en levert per bron een **evidence-block**
@@ -130,7 +130,7 @@ Nul-resultaten = expliciete gaps.
 
 ## FASE 3: SYNTHESE + TEGENSPRAAK (intern, nooit zichtbaar in het memo)
 
-Lees `legalflow://method/tegenspraak`. Consolideer de evidence-blocks per deelvraag (bronhiërarchie).
+Lees `moonflow://method/tegenspraak`. Consolideer de evidence-blocks per deelvraag (bronhiërarchie).
 Voer dan een tegenspraak-pass uit met de skeptische lenzen (definitie-/scope-/ratio-lens; bij hoog
 risico + tegen-autoriteit- en feiten-aanname-lens) — bij voorkeur als parallelle subagents die
 stemmen. Unaniem → hoofdlijn houdt; meerderheid → bouw de uitsluiting expliciet in de analyse;
@@ -142,7 +142,7 @@ toepasselijkheid in.
 
 ## FASE 4: STRUCTUUR + DRAFTEN + CITATIE-VERIFICATIE
 
-Lees `legalflow://method/drafting`. Kies het framework (IRAC/FIRAC/advies), bepaal risiconiveau per
+Lees `moonflow://method/drafting`. Kies het framework (IRAC/FIRAC/advies), bepaal risiconiveau per
 deelvraag, en schrijf het memo volgens het **verplichte skelet**: Management Samenvatting · 1
 Vraagstelling · 2 Reikwijdte/uitgangspunten/aannames · 3 Feitelijk kader · 4 Juridisch kader · 5
 Analyse (per deelvraag, met tussenconclusie) · 6 Risicobeoordeling (LAAG/MIDDEL/HOOG) · 7 Conclusie
@@ -151,7 +151,7 @@ kruisverwijzingen op paragraafnummer, **onpersoonlijke stelvorm**, correcte cite
 voetnootverwijzing een uniek oplopend nummer; citeer uitsluitend met exacte identifiers; verzin
 nooit een bron/ECLI/CELEX/artikelnummer.
 
-**CITATIE-VERIFICATIE (twee lagen, beide verplicht)** — lees `legalflow://method/citatie-gate`:
+**CITATIE-VERIFICATIE (twee lagen, beide verplicht)** — lees `moonflow://method/citatie-gate`:
 - **(a) Inhoudelijke evidence-check:** loop elke voetnoot na tegen zijn evidence-block — draagt de
   bron de bewering écht, kloppen auteur/titel/pagina/ECLI? Twijfel → `retrieve_document` en lees na.
   Corrigeer of verwijder elk citaat dat niet wordt gedragen.
